@@ -227,3 +227,17 @@ formProduto.addEventListener("submit", function(evento) {
 
 // Carrega os produtos ao abrir o sistema
 atualizarSistema();
+// Disponibiliza as funções para os testes automatizados
+if (typeof module !== "undefined") {
+    module.exports = {
+        obterStatus,
+        formatarData,
+        validarData,
+        salvarProdutos,
+        atualizarSistema,
+        atualizarIndicadores,
+        editarProduto,
+        excluirProduto,
+        cancelarEdicao
+    };
+}

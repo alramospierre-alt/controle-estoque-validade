@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque | Mercado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <span>📦</span>
+            <div>
+                <h1>Estoque Fácil</h1>
+                <p>Controle de estoque e validade</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>Controle de Estoque</h2>
+            <p>Gerencie seus produtos e acompanhe suas datas de validade.</p>
+        </section>
+
+        <section class="cards">
+            <div class="card">
+                <span>📦</span>
+                <h3>Total de produtos</h3>
+                <strong id="totalProdutos">0</strong>
+            </div>
+
+            <div class="card">
+                <span>⚠️</span>
+                <h3>Próximos do vencimento</h3>
+                <strong id="proximosVencer">0</strong>
+            </div>
+
+            <div class="card">
+                <span>❌</span>
+                <h3>Produtos vencidos</h3>
+                <strong id="vencidos">0</strong>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="formulario">
+                <h2>Cadastrar produto</h2>
+
+                <form id="formProduto">
+                    <label for="nome">Nome do produto</label>
+                    <input type="text" id="nome" placeholder="Ex: Leite integral" required>
+
+                    <label for="quantidade">Quantidade</label>
+                    <input type="number" id="quantidade" min="1" placeholder="Ex: 20" required>
+
+                    <label for="validade">Data de validade</label>
+                    <input type="date" id="validade" required>
+
+                    <button type="submit">Cadastrar produto</button>
+                </form>
+            </div>
+
+            <div class="estoque">
+                <h2>Produtos cadastrados</h2>
+
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Quantidade</th>
+                                <th>Validade</th>
+                                <th>Status</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaProdutos">
+                            <tr>
+                                <td colspan="5">Nenhum produto cadastrado.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

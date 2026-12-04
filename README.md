@@ -13,3 +13,4 @@ Durante a revisão, foram observados os seguintes pontos:
 - Uso do localStorage para manter os dados no navegador.
 
 Como limitação, os dados ficam armazenados localmente no navegador, sem compartilhamento entre diferentes dispositivos ou usuários.
+A revisão também identificou como melhoria futura a implementação de testes automatizados para validar as operações do sistema.
