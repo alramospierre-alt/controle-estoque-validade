@@ -5,10 +5,12 @@ const listaProdutos = document.getElementById("listaProdutos");
 let produtos = JSON.parse(localStorage.getItem("produtos")) || [];
 let indiceEdicao = null;
 
+// Salva os produtos no navegador
 function salvarProdutos() {
     localStorage.setItem("produtos", JSON.stringify(produtos));
 }
 
+// Verifica a validade do produto
 function obterStatus(validade) {
     const hoje = new Date();
     hoje.setHours(0, 0, 0, 0);
@@ -28,10 +30,12 @@ function obterStatus(validade) {
     return { texto: "Dentro da validade", classe: "normal" };
 }
 
+// Formata a data para o padrão brasileiro
 function formatarData(data) {
     return new Date(data + "T00:00:00").toLocaleDateString("pt-BR");
 }
 
+// Atualiza a tabela de produtos
 function atualizarSistema() {
     listaProdutos.innerHTML = "";
 
@@ -58,6 +62,7 @@ function atualizarSistema() {
         botaoEditar.textContent = "Editar";
         botaoEditar.type = "button";
         botaoEditar.className = "botao-editar";
+
         botaoEditar.addEventListener("click", () => {
             editarProduto(indice);
         });
@@ -66,12 +71,14 @@ function atualizarSistema() {
         botaoExcluir.textContent = "Excluir";
         botaoExcluir.type = "button";
         botaoExcluir.className = "botao-excluir";
+
         botaoExcluir.addEventListener("click", () => {
             excluirProduto(indice);
         });
 
         acao.append(botaoEditar, botaoExcluir);
         linha.append(nome, quantidade, validade, situacao, acao);
+
         listaProdutos.appendChild(linha);
     });
 
@@ -89,6 +96,7 @@ function atualizarSistema() {
     atualizarIndicadores();
 }
 
+// Atualiza os indicadores do painel
 function atualizarIndicadores() {
     let proximos = 0;
     let vencidos = 0;
@@ -96,8 +104,13 @@ function atualizarIndicadores() {
     produtos.forEach(produto => {
         const status = obterStatus(produto.validade);
 
-        if (status.classe === "alerta") proximos++;
-        if (status.classe === "vencido") vencidos++;
+        if (status.classe === "alerta") {
+            proximos++;
+        }
+
+        if (status.classe === "vencido") {
+            vencidos++;
+        }
     });
 
     document.getElementById("totalProdutos").textContent = produtos.length;
@@ -105,6 +118,7 @@ function atualizarIndicadores() {
     document.getElementById("vencidos").textContent = vencidos;
 }
 
+// Preenche o formulário para editar um produto
 function editarProduto(indice) {
     const produto = produtos[indice];
 
@@ -118,17 +132,21 @@ function editarProduto(indice) {
     botao.textContent = "Salvar alterações";
 }
 
+// Exclui um produto
 function excluirProduto(indice) {
     produtos.splice(indice, 1);
 
-    salvarProdutos();
-    atualizarSistema();
-
     if (indiceEdicao === indice) {
         cancelarEdicao();
+    } else if (indiceEdicao !== null && indice < indiceEdicao) {
+        indiceEdicao--;
     }
+
+    salvarProdutos();
+    atualizarSistema();
 }
 
+// Cancela a edição e limpa o formulário
 function cancelarEdicao() {
     indiceEdicao = null;
     formProduto.reset();
@@ -137,6 +155,27 @@ function cancelarEdicao() {
     botao.textContent = "Cadastrar produto";
 }
 
+// Valida se a data informada realmente existe
+function validarData(data) {
+    const formato = /^\d{4}-\d{2}-\d{2}$/;
+
+    if (!formato.test(data)) {
+        return false;
+    }
+
+    const partes = data.split("-").map(Number);
+    const ano = partes[0];
+    const mes = partes[1];
+    const dia = partes[2];
+
+    const dataVerificada = new Date(ano, mes - 1, dia);
+
+    return dataVerificada.getFullYear() === ano &&
+        dataVerificada.getMonth() === mes - 1 &&
+        dataVerificada.getDate() === dia;
+}
+
+// Cadastro e atualização dos produtos
 formProduto.addEventListener("submit", function(evento) {
     evento.preventDefault();
 
@@ -144,8 +183,26 @@ formProduto.addEventListener("submit", function(evento) {
     const quantidade = Number(document.getElementById("quantidade").value);
     const validade = document.getElementById("validade").value;
 
-    if (!nome || !Number.isInteger(quantidade) || quantidade <= 0 || !validade) {
-        alert("Preencha todos os campos corretamente.");
+    // Validação do nome
+    if (!nome) {
+        alert("Informe o nome do produto.");
+        return;
+    }
+
+    if (nome.length > 80) {
+        alert("O nome do produto deve ter até 80 caracteres.");
+        return;
+    }
+
+    // Validação da quantidade
+    if (!Number.isSafeInteger(quantidade) || quantidade <= 0) {
+        alert("Informe uma quantidade inteira maior que zero.");
+        return;
+    }
+
+    // Validação da data
+    if (!validarData(validade)) {
+        alert("Informe uma data de validade válida.");
         return;
     }
 
@@ -168,4 +225,5 @@ formProduto.addEventListener("submit", function(evento) {
     cancelarEdicao();
 });
 
+// Carrega os produtos ao abrir o sistema
 atualizarSistema();
